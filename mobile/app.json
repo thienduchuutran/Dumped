@@ -1,0 +1,42 @@
+{
+  "expo": {
+    "name": "Dumped",
+    "slug": "dumped",
+    "version": "0.1.0",
+    "scheme": "dumped",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "backgroundColor": "#C8F135",
+      "resizeMode": "contain"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.dumped.app"
+    },
+    "android": {
+      "package": "com.dumped.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#C8F135"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Dumped needs your photos so you can post your free stuff."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# Local dev infra for Dumped.
+#
+# In normal dev you point at a hosted Supabase project (see README). This
+# compose file is only for running a local Postgres + Redis when you want to
+# work fully offline or test the expiry worker / rate limiter without hitting
+# the cloud. Supabase Auth/Realtime are NOT replicated here — use `supabase
+# start` (the Supabase CLI) if you need the full local Supabase stack instead.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dumped-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dumped
+      POSTGRES_PASSWORD: dumped
+      POSTGRES_DB: dumped
+    ports:
+      - "5432:5432"
+    volumes:
+      - dumped-pgdata:/var/lib/postgresql/data
+      # auto-run migrations + seed on first boot of a fresh volume
+      - ./supabase/migrations:/docker-entrypoint-initdb.d/migrations:ro
+      - ./supabase/seed.sql:/docker-entrypoint-initdb.d/zz_seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dumped -d dumped"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: dumped-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  dumped-pgdata:

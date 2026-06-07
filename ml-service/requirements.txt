@@ -1,0 +1,6 @@
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+pydantic==2.7.4
+# Real models land later; pinned now so the scaffold's intent is clear.
+# lightgbm==4.3.0
+# pillow==10.3.0
